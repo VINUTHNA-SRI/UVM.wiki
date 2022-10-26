@@ -5,7 +5,9 @@ So, it is important to import _uvm_object_ class and also extend from this class
 
 ## UVM Object Print
 
-### print()
+### print()  
+
+This function prints the content i.e., name, size, datatype and value of the variable in table format by default. 
 
 Here is a basic example to know how **_print_** function of **_uvm_object_** works.  
 
@@ -34,7 +36,7 @@ endclass
 
 ```
 
-``                Fig 1 . Creating a class which extends _uvm_object_  ``
+                   Fig 1 . Creating a class which extends _uvm_object_  
 
 
 ```
@@ -59,7 +61,7 @@ endmodule
 
 ```  
 
-`                Fig 2 . Creating a test class to print contents of above class`   
+                 Fig 2 . Creating a test class to print contents of above class   
 
 **Output**
 
@@ -67,9 +69,11 @@ endmodule
 
 **GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print.sv  
 **GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_tb.sv    
-**GitHub Output Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_log.log  
+  
 
 ### do_print()   
+
+Instead of using macros in the print() function we can explicitly write a do_print() function in which we use the object of uvm_printer to print the required contents of the class.
 
 **Code Snippet**  
 
@@ -83,11 +87,13 @@ function void do_print(uvm_printer printer);
 endfunction
 ```
 
-``                Fig 3 . function do_print() ``
+                 Fig 3 . do_print() 
 
-And the test bench class remains same as the previous one(used for print() function).
+And the test bench class remains same as the previous one(used for print() function).  
+
+> do_print() function is by default called by print() function.
+
    
-
 **Output**
 
 ![Screenshot (465)](https://user-images.githubusercontent.com/113417505/197954148-cd761b5b-4db0-479d-a41f-e0d623a522f3.png)
@@ -95,9 +101,11 @@ And the test bench class remains same as the previous one(used for print() funct
 
 **GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_do_print.sv  
 **GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_do_tb.sv  
-**GitHub Output Link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_do_print_log.log  
 
-### sprint()
+
+### sprint()  
+
+It returns the formatted content in string format. And this function is called inside a macro in the test bench class.
 
 **Code Snippet**  
 
@@ -108,7 +116,7 @@ Here, the test bench class remains same as the previous one(used for print() fun
 
 ```
 
-``                Fig 4 . sprint() ``
+                  Fig 4 . sprint() 
 
 **Output**
 
@@ -120,9 +128,9 @@ Here, the test bench class remains same as the previous one(used for print() fun
 
 ### convert2string()  
 
-**Code Snippet**  
+This function returns a string instead of printing the contents in a predefined format. And we can print the contents in a single line.
 
-Here, 
+**Code Snippet**  
 
 ```  
  function string convert2string();
@@ -134,7 +142,9 @@ Here,
 
 ```
 
-``                Fig 5 . sprint() ``
+                Fig 5 . sprint()   
+
+> Similar to sprint() function convert2string() is also called inside the test bench class.
 
 **Output**
 
