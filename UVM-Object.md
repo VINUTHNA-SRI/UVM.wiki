@@ -1,5 +1,5 @@
 UVM Object is basically a class in which functions to print, copy and compare objects of the same class are defined.  
-So, it is important to import _uvm_object_ class when we want to use these methods in our test bench configuration.  
+So, it is important to import _uvm_object_ class and also extend from this class to use these methods in our test bench configuration.  
 
 ![UVM Object (1)](https://user-images.githubusercontent.com/113417505/197861832-1da8110a-8896-4f65-998c-ba13c40be0ee.png)  
 
@@ -63,55 +63,41 @@ endmodule
 
 **Output**
 
-![Screenshot (460)](https://user-images.githubusercontent.com/113417505/197892574-8b456a2e-1acd-40d6-98da-796e34cf89db.png)
+![Screenshot (463)](https://user-images.githubusercontent.com/113417505/197953233-b58ca5fb-8855-4466-9e9e-c92ab1164d92.png)
 
 **GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print.sv  
 **GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_tb.sv    
-**GitHub Output Link: **  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_log.log  
+**GitHub Output Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_log.log  
 
 ### do_print()   
 
 **Code Snippet**  
 
-```
-
-
-```
-
-``                Fig 1 . Creating a class which extends _uvm_object_  ``
-
-
-```
-class test extends uvm_test;
-  `uvm_component_utils(test)
-
-  function new(string name="test", uvm_component parent=null);
-    super.new(name,parent);
-  endfunction
-
-  function void build;
-    example Ex = example::type_id::create("Ex");
-    Ex.print();
-  endfunction
-endclass
-
-module uvm_object_print_tb;
-initial begin
-  run_test("test");
-end
-endmodule
+Here, a new function do_print() is added to the code which overwrites the parent class function. 
 
 ```  
+function void do_print(uvm_printer printer);
+  super.do_print(printer);
+  printer.print_string("b",b);
+  printer.print_int("c",c,$bits(c));
+endfunction
+```
 
-`                Fig 2 . Creating a test class to print contents of above class`   
+``                Fig 3 . function do_print() ``
+
+And the test bench class remains same as the previous one(used for print() function).
+   
 
 **Output**
 
-![Screenshot (460)](https://user-images.githubusercontent.com/113417505/197892574-8b456a2e-1acd-40d6-98da-796e34cf89db.png)
+![Screenshot (465)](https://user-images.githubusercontent.com/113417505/197954148-cd761b5b-4db0-479d-a41f-e0d623a522f3.png)
 
-**GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print.sv  
-**GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_tb.sv  
-**GitHub Output Link: ** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_log.log 
+
+**GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_do_print.sv  
+**GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_do_tb.sv  
+**GitHub Output Link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_do_print_log.log  
+
+### 
 
 
 
