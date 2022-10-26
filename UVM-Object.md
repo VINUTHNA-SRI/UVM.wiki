@@ -113,9 +113,7 @@ Here, the test bench class remains same as the previous one(used for print() fun
 
 ```  
  `uvm_info(get_type_name(),$sformatf("Contents:%s",Ex.sprint()),UVM_LOW);
-
 ```
-
                   Fig 4 . sprint() 
 
 **Output**
@@ -139,9 +137,7 @@ This function returns a string instead of printing the contents in a predefined 
     $sformat(s,"c = %0h",c);
     return s;
  endfunction
-
 ```
-
                 Fig 5 . sprint()   
 
 > Similar to sprint() function convert2string() is also called inside the test bench class.
