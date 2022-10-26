@@ -97,7 +97,58 @@ And the test bench class remains same as the previous one(used for print() funct
 **GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print_do_tb.sv  
 **GitHub Output Link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_do_print_log.log  
 
-### 
+### sprint()
+
+**Code Snippet**  
+
+Here, the test bench class remains same as the previous one(used for print() function) and instead of print() a macro is used in which sprint() is called.
+
+```  
+ `uvm_info(get_type_name(),$sformatf("Contents:%s",Ex.sprint()),UVM_LOW);
+
+```
+
+``                Fig 4 . sprint() ``
+
+**Output**
+
+![Screenshot (467)](https://user-images.githubusercontent.com/113417505/197962590-9eb8955a-0ba9-4827-a841-1f59f31279fb.png)
+
+
+**GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_print.sv  
+**GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_sprint_tb.sv  
+
+### convert2string()  
+
+**Code Snippet**  
+
+Here, 
+
+```  
+ function string convert2string();
+    string s=" ";
+    $sformat(s,"b = %s",b);
+    $sformat(s,"c = %0h",c);
+    return s;
+ endfunction
+
+```
+
+``                Fig 5 . sprint() ``
+
+**Output**
+
+
+
+
+**GitHub Code Link:**  https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_conv2str.sv  
+**GitHub Test Bench code link:** https://github.com/VINUTHNA-SRI/UVM/blob/main/uvm_object_conv2str_tb.sv  
+
+
+
+
+
+
 
 
 
