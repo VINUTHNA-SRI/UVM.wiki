@@ -133,10 +133,10 @@ This function returns a string instead of printing the contents in a predefined 
 ```  
  function string convert2string();
     string s=" ";
-    $sformat(s,"b = %s",b);
-    $sformat(s,"c = %0h",c);
+    $sformat(s,"%s b = %s",s,b);
+    $sformat(s,"%s c = %0h",s,c);
     return s;
- endfunction
+  endfunction
 ```
                 Fig 5 . sprint()   
 
